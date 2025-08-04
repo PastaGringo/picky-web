@@ -6,22 +6,31 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "profile:read": "node scripts/read_profile.mjs",
+    "profile:upsert": "node scripts/upsert_profile.mjs",
+    "profile:debug": "node scripts/debug_profile_fetch.mjs",
+    "profile:update": "node scripts/update_profile.mjs",
+    "dev:3000": "sh -c 'lsof -ti tcp:3000 | xargs -r kill -9; next dev -p 3000 --turbopack'"
   },
   "dependencies": {
+    "@synonymdev/pubky": "^0.5.1",
+    "@types/qrcode": "^1.5.5",
+    "next": "15.4.5",
+    "qrcode": "^1.5.4",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "next": "15.4.5"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4.1.11",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "15.4.5",
-    "@eslint/eslintrc": "^3"
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5"
   }
 }

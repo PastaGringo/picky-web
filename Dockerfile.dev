@@ -1,0 +1,23 @@
+# Development Dockerfile for Next.js using pnpm dev (Turbopack)
+FROM node:20-alpine
+
+# Optional: better compatibility
+RUN apk add --no-cache libc6-compat
+
+# Enable corepack and pnpm
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+
+WORKDIR /app
+
+# Install dependencies first (leverage Docker layer cache)
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install
+
+# Copy the rest of the app
+COPY . .
+
+ENV NODE_ENV=development
+EXPOSE 3000
+
+# Run Next.js dev server (uses package.json: "dev": "next dev --turbopack")
+CMD ["pnpm", "dev"]
